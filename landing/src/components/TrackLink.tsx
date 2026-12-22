@@ -1,18 +1,19 @@
 "use client";
 
-import { track } from "@vercel/analytics";
+import type { LandingEvent } from "@/lib/events";
+import { track } from "@/lib/track";
 
-/** Anchor that records a conversion event before navigating. */
+/** Enlace que anota un evento del embudo antes de navegar. */
 export function TrackLink({
   event,
-  data,
+  detail,
   ...props
-}: React.AnchorHTMLAttributes<HTMLAnchorElement> & { event: string; data?: Record<string, string> }) {
+}: React.AnchorHTMLAttributes<HTMLAnchorElement> & { event: LandingEvent; detail?: string }) {
   return (
     <a
       {...props}
       onClick={(e) => {
-        track(event, data);
+        track(event, detail);
         props.onClick?.(e);
       }}
     />

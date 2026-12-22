@@ -6,6 +6,7 @@ import { Demo } from "@/components/Demo";
 import { PlanButton } from "@/components/PlanButton";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { TrackLink } from "@/components/TrackLink";
+import { PageView } from "@/components/PageView";
 import { Section, btnPrimary, btnSecondary } from "@/components/ui";
 import { PLANS, SITE_URL, SOURCES, TRIAL_DAYS, WHATSAPP_NUMBER, isLocale } from "@/lib/site";
 
@@ -40,6 +41,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   return (
     <>
+      <PageView lang={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <SiteHeader lang={lang} t={t} />
 
@@ -53,8 +55,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <p className="mt-2 font-display text-xl text-muted">{t.hero.tagline}</p>
               <p className="mt-5 max-w-xl text-lg text-muted">{t.hero.subtitle}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <TrackLink event="hero_cta" href="#contact" className={btnPrimary}>{t.hero.primary}</TrackLink>
-                <TrackLink event="hero_demo" href="#demo" className={btnSecondary}>{t.hero.secondary}</TrackLink>
+                <TrackLink event="cta_clicked" detail="hero" href="#contact" className={btnPrimary}>{t.hero.primary}</TrackLink>
+                <TrackLink event="demo_started" detail="hero" href="#demo" className={btnSecondary}>{t.hero.secondary}</TrackLink>
               </div>
               <p className="mt-4 text-sm text-muted">{t.hero.note}</p>
             </div>
@@ -176,10 +178,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <img src="/brand/renewly-mark.svg" alt="" width={48} height={48} />
               <h2 className="mt-5 font-display text-3xl sm:text-4xl">{t.contact.title}</h2>
               <p className="mt-3 text-white/75">{t.contact.subtitle}</p>
-              <p className="mt-6 font-display text-xl text-brand-light">Never miss a license renewal.</p>
+              <p className="mt-6 font-display text-xl text-brand-light">{t.contact.tagline}</p>
               {wa && (
                 <TrackLink
-                  event="whatsapp_click"
+                  event="whatsapp_clicked"
+                  detail="contact"
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"

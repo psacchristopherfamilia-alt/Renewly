@@ -1,27 +1,38 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/track";
 import type { Dictionary } from "@/i18n";
 import { fmt } from "@/i18n/fmt";
 
-// Sample portfolio from the approved prototype. Fictional properties, owners and fees.
-const REF = new Date("2026-11-21T00:00:00");
+// Cartera de ejemplo del prototipo aprobado. Propiedades, dueños y tasas ficticios.
+// Las fechas se cuentan desde hoy (hora de Turks and Caicos), así la demo nunca muestra un plazo ya vencido.
 type Inspection = "ok" | "warn" | "bad";
-type Prop = { id: number; n: string; z: string; o: string; t: "accommodation" | "business"; d: string; ins: Inspection; pool: boolean; fee: number };
+type Prop = { id: number; n: string; z: string; o: string; t: "accommodation" | "business"; off: number; ins: Inspection; pool: boolean; fee: number };
 const SAMPLE: Prop[] = [
-  { id: 1, n: "Villa Sandcastle", z: "Grace Bay", o: "Familia Whitfield", t: "accommodation", d: "2026-12-02", ins: "ok", pool: true, fee: 1450 },
-  { id: 2, n: "Casa Azul", z: "Long Bay", o: "R. Delancy", t: "accommodation", d: "2026-12-02", ins: "warn", pool: false, fee: 1450 },
-  { id: 3, n: "Turtle Cove Suites", z: "Turtle Cove", o: "Cove Holdings Ltd.", t: "accommodation", d: "2026-12-02", ins: "ok", pool: true, fee: 2900 },
-  { id: 4, n: "Blue Hills Bistro", z: "Blue Hills", o: "M. Jolly", t: "business", d: "2027-04-30", ins: "ok", pool: true, fee: 600 },
-  { id: 5, n: "Ocean Club West 4B", z: "Grace Bay", o: "Hartley Trust", t: "accommodation", d: "2026-11-26", ins: "bad", pool: true, fee: 1450 },
-  { id: 6, n: "Salt Cay Cottage", z: "Salt Cay", o: "P. Gardiner", t: "accommodation", d: "2026-12-02", ins: "warn", pool: true, fee: 1450 },
+  { id: 1, n: "Villa Sandcastle", z: "Grace Bay", o: "J. Whitfield", t: "accommodation", off: 11, ins: "ok", pool: true, fee: 1450 },
+  { id: 2, n: "Casa Azul", z: "Long Bay", o: "R. Delancy", t: "accommodation", off: 11, ins: "warn", pool: false, fee: 1450 },
+  { id: 3, n: "Turtle Cove Suites", z: "Turtle Cove", o: "Cove Holdings Ltd.", t: "accommodation", off: 11, ins: "ok", pool: true, fee: 2900 },
+  { id: 4, n: "Blue Hills Bistro", z: "Blue Hills", o: "M. Jolly", t: "business", off: 130, ins: "ok", pool: true, fee: 600 },
+  { id: 5, n: "Ocean Club West 4B", z: "Grace Bay", o: "Hartley Trust", t: "accommodation", off: 5, ins: "bad", pool: true, fee: 1450 },
+  { id: 6, n: "Salt Cay Cottage", z: "Salt Cay", o: "P. Gardiner", t: "accommodation", off: 11, ins: "warn", pool: true, fee: 1450 },
 ];
 
+/** Fecha de hoy en Turks and Caicos, AAAA-MM-DD. */
+export function todayTci(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Grand_Turk", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+/** Suma días a una fecha AAAA-MM-DD sin depender de la zona horaria del navegador. */
+export function addDays(iso: string, n: number): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
 type Status = "bad" | "warn" | "ok";
-const days = (d: string) => Math.round((new Date(`${d}T00:00:00`).getTime() - REF.getTime()) / 86_400_000);
+const days = (p: Prop) => p.off;
 function status(p: Prop): Status {
-  const n = days(p.d);
+  const n = days(p);
   if (p.ins === "bad" || n <= 7) return "bad";
   if (n <= 14 || p.ins === "warn" || !p.pool) return "warn";
   return "ok";
@@ -36,6 +47,7 @@ const pillCls: Record<Status, string> = {
 type Tab = "panel" | "prop" | "batch";
 
 export function Demo({ t }: { t: Dictionary["demo"] }) {
+  const [today] = useState(() => todayTci());
   const [tab, setTab] = useState<Tab>("panel");
   const [filter, setFilter] = useState<Status | "all">("all");
   const [sel, setSel] = useState(1);
@@ -44,7 +56,7 @@ export function Demo({ t }: { t: Dictionary["demo"] }) {
   const [picked, setPicked] = useState<Record<number, boolean>>({});
   const [batchMsg, setBatchMsg] = useState("");
 
-  const sorted = useMemo(() => [...SAMPLE].sort((a, b) => days(a.d) - days(b.d)), []);
+  const sorted = useMemo(() => [...SAMPLE].sort((a, b) => days(a) - days(b)), []);
   const count = (s: Status) => SAMPLE.filter((p) => status(p) === s).length;
   const prop = SAMPLE.find((p) => p.id === sel)!;
   const defaults = [true, prop.pool, prop.ins === "ok", true, true];
@@ -57,7 +69,7 @@ export function Demo({ t }: { t: Dictionary["demo"] }) {
     setTab(v);
     setMsg("");
     setBatchMsg("");
-    track("demo_tab", { tab: v });
+    track("demo_started", `tab_${v}`);
   };
 
   return (
@@ -134,8 +146,8 @@ export function Demo({ t }: { t: Dictionary["demo"] }) {
                         <td className="px-3 py-2.5"><b className="font-semibold">{p.n}</b><div className="text-xs text-muted">{p.o}</div></td>
                         <td className="px-3 py-2.5">{p.z}</td>
                         <td className="px-3 py-2.5">{t.types[p.t]}</td>
-                        <td className="px-3 py-2.5 tabular-nums">{p.d}</td>
-                        <td className="px-3 py-2.5 tabular-nums">{days(p.d)}</td>
+                        <td className="px-3 py-2.5 tabular-nums">{addDays(today, p.off)}</td>
+                        <td className="px-3 py-2.5 tabular-nums">{days(p)}</td>
                         <td className="px-3 py-2.5"><span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${pillCls[s]}`}>{t.status[s]}</span></td>
                       </tr>
                     );
@@ -161,13 +173,13 @@ export function Demo({ t }: { t: Dictionary["demo"] }) {
               </select>
             </div>
             <div className="text-xs text-muted">{prop.z} · {prop.o}</div>
-            <p className="mt-3"><b className="font-display text-3xl tabular-nums">{days(prop.d)}</b> {t.daysLeft}</p>
-            <div className="text-xs text-muted">{prop.d} · {t.feeLabel} {money(prop.fee)}</div>
-            <div className={`my-3 rounded-md p-3 text-sm ${days(prop.d) <= 14 ? "bg-bad-soft text-bad" : "bg-ok-soft text-ok"}`}>
-              {days(prop.d) <= 14 ? t.renewNow : t.inWindow}
+            <p className="mt-3"><b className="font-display text-3xl tabular-nums">{days(prop)}</b> {t.daysLeft}</p>
+            <div className="text-xs text-muted">{addDays(today, prop.off)} · {t.feeLabel} {money(prop.fee)}</div>
+            <div className={`my-3 rounded-md p-3 text-sm ${days(prop) <= 14 ? "bg-bad-soft text-bad" : "bg-ok-soft text-ok"}`}>
+              {days(prop) <= 14 ? t.renewNow : t.inWindow}
             </div>
             <button
-              onClick={() => { setMsg(missing ? fmt(t.pending, missing) : t.prepared); track("demo_prepare"); }}
+              onClick={() => { setMsg(missing ? fmt(t.pending, missing) : t.prepared); track("demo_started", "prepare"); }}
               className="rounded-md bg-brand px-3 py-2 text-sm font-semibold text-brand-fg"
             >
               {t.prepare}
@@ -203,7 +215,7 @@ export function Demo({ t }: { t: Dictionary["demo"] }) {
       {tab === "batch" && (
         <div className="rounded-lg border border-line bg-surface p-4">
           <h3 className="font-display text-lg">{t.batchTitle}</h3>
-          <div className="text-xs text-muted">{t.batchDeadline}</div>
+          <div className="text-xs text-muted">{t.batchDeadline.replace("{d}", addDays(today, 11))}</div>
           <ul className="mt-2">
             {eligible.map((p) => (
               <li key={p.id} className="flex gap-3 border-t border-line py-2 first:border-t-0">
@@ -222,7 +234,7 @@ export function Demo({ t }: { t: Dictionary["demo"] }) {
           </ul>
           <p className="my-3 font-semibold tabular-nums">{t.total}: {money(chosen.reduce((s, p) => s + p.fee, 0))}</p>
           <button
-            onClick={() => { setBatchMsg(fmt(t.batchDone, chosen.length)); track("demo_batch", { count: String(chosen.length) }); }}
+            onClick={() => { setBatchMsg(fmt(t.batchDone, chosen.length)); track("demo_started", "batch"); }}
             className="rounded-md bg-brand px-3 py-2 text-sm font-semibold text-brand-fg"
           >
             {t.batchCta}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/track";
 import type { Dictionary } from "@/i18n";
 import { PLAN_IDS, type Locale, type PlanId } from "@/lib/site";
 
@@ -40,7 +40,7 @@ export function ContactForm({ t, plans, lang }: { t: Dictionary["contact"]; plan
       const res = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       if (res.ok) {
         setState("ok");
-        track("lead_submitted", { plan });
+        track("demo_requested", plan);
         form.reset();
       } else setState(res.status === 429 ? "rate" : "error");
     } catch {
