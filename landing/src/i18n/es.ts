@@ -78,11 +78,11 @@ const es = {
       "Contacto de emergencia 24 h visible",
     ],
     batchTitle: "Renovar licencias de alojamiento",
-    batchDeadline: "Plazo de solicitud de ejemplo: 2 dic",
+    batchDeadline: "Plazo de solicitud de ejemplo: {d}",
     total: "Total (ejemplo)",
     batchCta: "Preparar paquetes",
     batchDone: "{n} paquetes preparados y recordatorio creado (simulado).",
-    refNote: "Fecha de referencia de la demo: 21 nov 2026.",
+    refNote: "Fechas de ejemplo, contadas desde hoy.",
   },
   benefits: {
     title: "Lo que ganas",
@@ -97,8 +97,8 @@ const es = {
   },
   pricing: {
     title: "Precios",
-    subtitle: "Precios de lanzamiento estimados, en dólares. Los ajustaremos con los primeros clientes del piloto.",
-    estimate: "Estimación",
+    subtitle: "Precios del piloto, en dólares. Confirmamos contigo el precio final antes de tu primer pago.",
+    estimate: "Precio del piloto",
     perMonth: "/mes",
     trial: "{n} días de prueba gratis",
     payment: "Pago por transferencia o depósito bancario. Te enviamos factura con los datos de pago.",
@@ -134,6 +134,7 @@ const es = {
     ],
   },
   contact: {
+    tagline: "Nunca pierdas una renovación de licencia.",
     title: "Únete al piloto",
     subtitle: "Déjanos tus datos y te contactamos para activar tu cuenta antes del próximo plazo.",
     name: "Nombre",
@@ -155,6 +156,8 @@ const es = {
   },
   footer: {
     rights: "Todos los derechos reservados.",
+    saasify: "Un producto de SaaSify",
+    contact: "Contacto",
     privacy: "Privacidad",
     terms: "Términos",
     disclaimer: "Renewly es un servicio privado, no afiliado al Gobierno de las Islas Turcas y Caicos. Las fechas y reglas pueden cambiar; confírmalas con el departamento correspondiente.",

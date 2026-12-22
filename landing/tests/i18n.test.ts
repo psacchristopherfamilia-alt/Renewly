@@ -29,9 +29,9 @@ describe("dictionaries", () => {
     }
   });
 
-  it("pricing is labelled as an estimate", () => {
-    expect(es.pricing.estimate).toBe("Estimación");
-    expect(en.pricing.estimate).toBe("Estimate");
+  it("pricing is labelled as pilot pricing", () => {
+    expect(es.pricing.estimate).toBe("Precio del piloto");
+    expect(en.pricing.estimate).toBe("Pilot price");
   });
 });
 

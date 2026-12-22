@@ -5,12 +5,12 @@ const en: Dictionary = {
     title: "Renewly · Accommodation and business licences in Turks and Caicos",
     description:
       "A calendar and checklist for TCI accommodation and business licences, with batch renewals for villa managers and owners with several properties.",
-    ogAlt: "Renewly: never miss a license renewal",
+    ogAlt: "Renewly: never miss a licence renewal",
   },
   nav: { how: "How it works", demo: "Demo", pricing: "Pricing", faq: "FAQ", cta: "Join the pilot", lang: "Español" },
   hero: {
     eyebrow: "For villas and businesses in Turks and Caicos",
-    title: "Never miss a license renewal.",
+    title: "Never miss a licence renewal.",
     tagline: "Every licence, one calendar.",
     subtitle:
       "Renewly tells your office which accommodation and business licences are coming due, what each property is missing, and prepares the renewals in one batch, before the deadline.",
@@ -78,11 +78,11 @@ const en: Dictionary = {
       "24 h emergency contact visible",
     ],
     batchTitle: "Renew accommodation licences",
-    batchDeadline: "Sample filing deadline: Dec 2",
+    batchDeadline: "Sample filing deadline: {d}",
     total: "Total (sample)",
     batchCta: "Prepare packages",
     batchDone: "{n} packages prepared and reminder created (simulated).",
-    refNote: "Demo reference date: Nov 21, 2026.",
+    refNote: "Sample dates, counted from today.",
   },
   benefits: {
     title: "What you get",
@@ -97,8 +97,8 @@ const en: Dictionary = {
   },
   pricing: {
     title: "Pricing",
-    subtitle: "Estimated launch prices in US dollars. We will adjust them with the first pilot customers.",
-    estimate: "Estimate",
+    subtitle: "Pilot prices in US dollars. We confirm the final price with you before your first payment.",
+    estimate: "Pilot price",
     perMonth: "/mo",
     trial: "{n}-day free trial",
     payment: "Pay by bank transfer or deposit. We send an invoice with the payment details.",
@@ -134,6 +134,7 @@ const en: Dictionary = {
     ],
   },
   contact: {
+    tagline: "Never miss a licence renewal.",
     title: "Join the pilot",
     subtitle: "Leave your details and we will get in touch to set up your account before the next deadline.",
     name: "Name",
@@ -155,6 +156,8 @@ const en: Dictionary = {
   },
   footer: {
     rights: "All rights reserved.",
+    saasify: "A SaaSify product",
+    contact: "Contact",
     privacy: "Privacy",
     terms: "Terms",
     disclaimer: "Renewly is a private service, not affiliated with the Government of the Turks and Caicos Islands. Dates and rules may change; confirm them with the relevant department.",

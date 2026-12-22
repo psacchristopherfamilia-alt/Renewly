@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Renewly",
     short_name: "Renewly",
-    description: "Never miss a license renewal.",
+    description: "Never miss a licence renewal.",
     start_url: "/",
     display: "standalone",
     background_color: "#f4f7fc",

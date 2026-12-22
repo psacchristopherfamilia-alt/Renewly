@@ -1,6 +1,6 @@
 "use client";
 
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/track";
 import type { PlanId } from "@/lib/site";
 import { PLAN_EVENT } from "./ContactForm";
 
@@ -13,7 +13,7 @@ export function PlanButton({ plan, className, children }: { plan: PlanId; classN
       href={APP_URL ? `${APP_URL}/signup?plan=${plan}` : "#contact"}
       className={className}
       onClick={() => {
-        track("plan_cta", { plan });
+        track("cta_clicked", `plan_${plan}`);
         if (!APP_URL) window.dispatchEvent(new CustomEvent(PLAN_EVENT, { detail: plan }));
       }}
     >

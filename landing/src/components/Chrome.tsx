@@ -21,7 +21,7 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
           <Link href={`/${other}`} hrefLang={other} className="text-sm font-medium text-muted hover:text-fg">
             {t.nav.lang}
           </Link>
-          <TrackLink event="header_cta" href={`${home}#contact`} className={`${btnPrimary} hidden px-4 py-2 sm:inline-flex`}>
+          <TrackLink event="cta_clicked" detail="header" href={`${home}#contact`} className={`${btnPrimary} hidden px-4 py-2 sm:inline-flex`}>
             {t.nav.cta}
           </TrackLink>
         </div>
@@ -39,10 +39,14 @@ export function SiteFooter({ lang, t }: { lang: Locale; t: Dictionary }) {
           <div className="flex gap-5 text-sm text-muted">
             <Link href={`/${lang}/privacy`} className="hover:text-fg">{t.footer.privacy}</Link>
             <Link href={`/${lang}/terms`} className="hover:text-fg">{t.footer.terms}</Link>
+            <a href="mailto:Christopherfamiliaperez@gmail.com" className="hover:text-fg">{t.footer.contact}</a>
           </div>
         </div>
         <p className="mt-6 max-w-3xl text-xs text-muted">{t.footer.disclaimer}</p>
-        <p className="mt-2 text-xs text-muted">© {new Date().getFullYear()} Renewly. {t.footer.rights}</p>
+        <p className="mt-2 text-xs text-muted">
+          © {new Date().getFullYear()} Renewly. {t.footer.rights} ·{" "}
+          <a href="https://www.saasifytci.com" className="underline hover:text-fg">{t.footer.saasify}</a>
+        </p>
       </div>
     </footer>
   );

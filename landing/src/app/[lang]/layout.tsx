@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { DM_Sans, Fraunces } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import { getDictionary } from "@/i18n";
 import { LOCALES, SITE_URL, isLocale } from "@/lib/site";
 import "../globals.css";
@@ -29,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: t.title,
     description: t.description,
     applicationName: "Renewly",
-    alternates: { canonical: `/${lang}`, languages: { es: "/es", en: "/en", "x-default": "/es" } },
+    alternates: { canonical: `/${lang}`, languages: { es: "/es", en: "/en", "x-default": "/en" } },
     openGraph: {
       type: "website",
       siteName: "Renewly",
@@ -37,9 +36,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       description: t.description,
       url: `/${lang}`,
       locale: lang === "es" ? "es_419" : "en_US",
-      images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: t.ogAlt }],
+      images: [{ url: `/brand/og-${lang}.png`, width: 1200, height: 630, alt: t.ogAlt }],
     },
-    twitter: { card: "summary_large_image", title: t.title, description: t.description, images: ["/brand/og.png"] },
+    twitter: { card: "summary_large_image", title: t.title, description: t.description, images: [`/brand/og-${lang}.png`] },
     manifest: "/manifest.webmanifest",
   };
 }
@@ -57,7 +56,6 @@ export default async function LangLayout({
     <html lang={lang} className={`${dmSans.variable} ${fraunces.variable}`}>
       <body className="font-sans antialiased">
         {children}
-        <Analytics />
       </body>
     </html>
   );

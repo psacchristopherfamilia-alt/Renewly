@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/site";
 
-// Sends "/" and any path without a locale to /es or /en, based on the browser language.
+// Manda "/" y cualquier ruta sin idioma a /es o /en según el navegador; si no es español, inglés.
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const first = pathname.split("/")[1] ?? "";
   if (isLocale(first)) return NextResponse.next();
   const accept = req.headers.get("accept-language") ?? "";
-  const locale = /^\s*en\b/i.test(accept) ? "en" : DEFAULT_LOCALE;
+  const locale = /^\s*es\b/i.test(accept) ? "es" : DEFAULT_LOCALE;
   const url = req.nextUrl.clone();
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
